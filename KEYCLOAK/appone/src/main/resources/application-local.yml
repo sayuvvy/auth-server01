@@ -1,0 +1,47 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:keycloak-local;MODE=MySQL;NON_KEYWORDS=VALUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+keycloak:
+  server:
+    context-path: /auth
+    realm-import-file: my-realm.json
+    admin-user:
+      username: admin
+      password: admin
+  realm: my-realm
+  resource: my-app-client
+  auth-server-url: http://localhost:8082/auth
+  public-client: true
+  bearer-only: true
+  use-resource-role-mappings: true
+  jwk-set-uri: http://localhost:8082/auth/realms/my-realm/protocol/openid-connect/certs
+
+server:
+  port: 8082
+  address: 127.0.0.1   # Bind on IPv4 so localhost resolves consistently (avoids [::1] mismatch)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,beans,mappings,metrics
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: appone
+    description: Spring Boot with embedded Keycloak
+    version: 0.0.1-SNAPSHOT

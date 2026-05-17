@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: appone
+  datasource:
+    url: jdbc:h2:mem:keycloak;MODE=MySQL;NON_KEYWORDS=VALUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+keycloak:
+  # Embedded Keycloak server settings
+  server:
+    context-path: /auth
+    realm-import-file: my-realm.json
+    admin-user:
+      username: admin
+      password: admin
+  # Keycloak adapter / security settings
+  realm: my-realm
+  resource: my-app-client
+  auth-server-url: http://localhost:8080/auth
+  public-client: true
+  bearer-only: true
+  use-resource-role-mappings: true
+
+server:
+  port: 8080

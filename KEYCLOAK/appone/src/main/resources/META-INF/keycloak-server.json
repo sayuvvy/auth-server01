@@ -1,0 +1,15 @@
+{
+  "connectionsJpa": {
+    "default": {
+      "dataSource": "spring/datasource",
+      "initializeEmpty": true,
+      "migrationStrategy": "update",
+      "showSql": false,
+      "formatSql": false,
+      "globalStatsInterval": -1
+    }
+  },
+  "cluster": {
+    "provider": "standalone"
+  }
+}
